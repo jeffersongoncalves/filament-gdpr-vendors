@@ -53,8 +53,7 @@ it('lists vendors with their issues', function () {
 it('edits the checklist, keeping the stored map', function () {
     $vendor = Vendor::create(['name' => 'Mailer', 'role' => VendorRole::Processor, 'dpa_signed_at' => now(), 'dpa_checklist' => ['instructions' => true]]);
 
-    Livewire::test(EditVendor::class, ['record' => $vendor->getKey()])
-        ->assertFormSet(['dpa_checklist' => ['instructions']])
+    Livewire::test(EditVendor::class, ['record' => $vendor->getKey()])->assertSchemaStateSet(['dpa_checklist' => ['instructions']], 'form')
         ->fillForm(['dpa_checklist' => ['instructions', 'confidentiality']])
         ->call('save')
         ->assertHasNoFormErrors();
